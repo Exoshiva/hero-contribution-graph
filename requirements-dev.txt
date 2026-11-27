@@ -1,0 +1,18 @@
+# Basis-Abhängigkeiten mitladen
+-r requirements.txt
+
+# ==========================================
+# Testing
+# ==========================================
+pytest>=8.3.0
+pytest-mock>=3.14.0
+
+# ==========================================
+# Code Quality & Formatting
+# ==========================================
+ruff>=0.7.0                # Schneller Linter & Formatter (ersetzt flake8 + black)
+
+# ==========================================
+# Security (SAST)
+# ==========================================
+bandit>=1.7.10             # Statische Sicherheitsanalyse für Python-Code

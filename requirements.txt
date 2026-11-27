@@ -1,0 +1,21 @@
+# ==========================================
+# Core & GitHub API
+# ==========================================
+requests>=2.31.0,<3.0.0
+
+# ==========================================
+# Config & Environment (für lokales Testen / CLI)
+# ==========================================
+# python-dotenv>=1.0.1     # Lädt .env-Dateien lokal (GITHUB_TOKEN)
+# PyYAML>=6.0.2            # Falls Nutzer später eigene Theme-Configs als YAML mitgeben
+
+# ==========================================
+# SVG & Graphics (Optional für komplexe Themes)
+# ==========================================
+# svgwrite>=1.4.3          # Programmatisches SVG-Building statt String-Templates
+# Pillow>=10.4.0           # Falls später PNG/GIF-Exports dazukommen
+
+# ==========================================
+# Logging & CLI-Ausgabe
+# ==========================================
+# rich>=13.9.0             # Schöne farbige Terminal-Logs

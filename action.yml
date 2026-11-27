@@ -1,0 +1,43 @@
+name: 'Hero Contribution Graph'
+description: 'Generates animated superhero-inspired SVGs from your GitHub contribution graph.'
+author: 'Exoshiva'
+branding:
+  icon: 'zap'
+  color: 'purple'
+
+inputs:
+  github_user_name:
+    description: 'GitHub username'
+    required: true
+  github_token:
+    description: 'GitHub Token for GraphQL API'
+    required: true
+  theme:
+    description: 'Theme name (infinity, hud, web)'
+    required: false
+    default: 'infinity'
+  output_path:
+    description: 'Output path for the generated SVG'
+    required: false
+    default: 'dist/hero-contrib.svg'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      shell: bash
+      run: pip install -r ${{ github.action_path }}/requirements.txt
+
+    - name: Generate SVG
+      shell: bash
+      env:
+        GITHUB_USER: ${{ inputs.github_user_name }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        THEME: ${{ inputs.theme }}
+        OUTPUT_PATH: ${{ inputs.output_path }}
+      run: python ${{ github.action_path }}/src/main.py
