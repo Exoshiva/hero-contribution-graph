@@ -2,9 +2,18 @@ import os
 from pathlib import Path
 from github_api import fetch_contributions
 from themes.web import generate_web_svg
+from themes.hud import generate_hud_svg
+from themes.infinity import generate_infinity_svg
+from themes.breathing import generate_breathing_svg
+from themes.domain import generate_domain_svg
 
 THEMES = {
     "web": generate_web_svg,
+    "hud": generate_hud_svg,
+    "ultron": generate_hud_svg,
+    "infinity": generate_infinity_svg,
+    "breathing": generate_breathing_svg,
+    "domain": generate_domain_svg
 }
 
 
