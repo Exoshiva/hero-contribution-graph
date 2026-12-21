@@ -48,3 +48,24 @@ jobs:
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+---
+
+## 👀 Preview Examples (WIP)
+
+> Static example renders generated during development. Themes marked as WIP are still in progress and may change before final release.
+
+### `web`
+![Web Theme Preview](./assets/test-web.svg)
+
+### `infinity` *(WIP)*
+![Infinity Theme Preview](./assets/test-infinity.svg)
+
+### `ultron` *(WIP)*
+![Ultron Theme Preview](./assets/test-ultron.svg)
+
+### `breathing` *(WIP)*
+![Breathing Theme Preview](./assets/test-breathing.svg)
+
+### `domain` *(WIP)*
+![Domain Theme Preview](./assets/test-domain.svg)
