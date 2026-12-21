@@ -1,0 +1,49 @@
+name: Generate Hero Contribution Graphs
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate Web Theme SVG
+        uses: Exoshiva/hero-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          theme: 'web'
+          output_path: 'dist/hero-web.svg'
+
+      # Einkommentieren, sobald die Themes im Code fertig sind:
+      # - name: Generate Infinity Theme SVG
+      #   uses: Exoshiva/hero-contribution-graph@main
+      #   with:
+      #     github_user_name: ${{ github.repository_owner }}
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     theme: 'infinity'
+      #     output_path: 'dist/hero-infinity.svg'
+      #
+      # - name: Generate HUD Theme SVG
+      #   uses: Exoshiva/hero-contribution-graph@main
+      #   with:
+      #     github_user_name: ${{ github.repository_owner }}
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     theme: 'hud'
+      #     output_path: 'dist/hero-hud.svg'
+
+      - name: Push all SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
